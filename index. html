@@ -1,1 +1,88 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenStudy AI</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+.container {
+  max-width: 420px;
+  margin: 50px auto;
+  background: #1e293b;
+  padding: 25px;
+  border-radius: 18px;
+}
+button {
+  background: #6366f1;
+  color: white;
+  border: 0;
+  padding: 13px 22px;
+  margin: 8px;
+  border-radius: 10px;
+  font-size: 16px;
+}
+button:hover { background: #4f46e5; }
+#answer { margin-top: 15px; font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>📚 OpenStudy AI</h1>
+<p>English Vocabulary Trainer</p>
+<h2 id="word">Loading...</h2>
+<p id="translation">Choose the correct meaning</p>
+<div id="options"></div>
+<p id="answer"></p>
+<button onclick="nextWord()">Next Word →</button>
+<p>Score: <span id="score">0</span></p>
+</div>
+<script>
+const words = [
+ {word:"Achieve", options:["Достигать","Забывать","Покупать"], correct:0},
+ {word:"Improve", options:["Терять","Улучшать","Отвечать"], correct:1},
+ {word:"Reliable", options:["Надёжный","Слабый","Быстрый"], correct:0},
+ {word:"Opportunity", options:["Проблема","Возможность","Привычка"], correct:1},
+ {word:"Confident", options:["Уверенный","Уставший","Грустный"], correct:0}
+];
+let current = 0;
+let score = 0;
+function showWord() {
+ const item = words[current];
+ document.getElementById("word").textContent = item.word;
+ document.getElementById("translation").textContent = "Choose the correct translation";
+ document.getElementById("answer").textContent = "";
+ const box = document.getElementById("options");
+ box.innerHTML = "";
+ item.options.forEach((option,index) => {
+  const btn = document.createElement("button");
+  btn.textContent = option;
+  btn.onclick = () => checkAnswer(index);
+  box.appendChild(btn);
+ });
+}
+function checkAnswer(index) {
+ const item = words[current];
+ if (index === item.correct) {
+  score++;
+  document.getElementById("answer").textContent = "✅ Correct!";
+ } else {
+  document.getElementById("answer").textContent = "❌ Correct answer: " + item.options[item.correct];
+ }
+ document.getElementById("score").textContent = score;
+}
+function nextWord() {
+ current = (current + 1) % words.length;
+ showWord();
+}
+showWord();
+</script>
+</body>
+</html>
